@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Exclusive Car Wash Follow – Glasgow</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --deep: #111318;
+    --card: #181c24;
+    --gold: #c9a84c;
+    --gold-light: #e8c87a;
+    --white: #f5f3ee;
+    --muted: #8a8d96;
+    --accent: #2a6fdb;
+    --radius: 4px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.18);
+    padding: 0 clamp(1rem,4vw,3rem);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .logo-text span { color: var(--gold); }
+
+  nav { display: flex; gap: 0.2rem; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    transition: color .2s, background .2s;
+  }
+  nav a:hover, nav a.active { color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--white); margin: 4px 0; transition: .3s; }
+
+  @media(max-width:680px){
+    .nav-toggle { display: block; }
+    nav {
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--deep);
+      flex-direction: column; padding: 1rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      transform: translateY(-120%); transition: transform .3s;
+      pointer-events: none;
+    }
+    nav.open { transform: translateY(0); pointer-events: all; }
+    nav a { padding: 12px 16px; font-size: 0.9rem; }
+  }
+
+  /* ── SECTIONS VISIBILITY ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: clamp(3rem,8vw,6rem) clamp(1.5rem,6vw,5rem);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 90% 20%, rgba(42,111,219,0.05) 0%, transparent 60%),
+      linear-gradient(160deg, #0a0a0a 0%, #111318 100%);
+  }
+  .hero-bg::after {
+    content:'';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.015) 40px),
+                      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.015) 40px);
+  }
+  .hero-content { position: relative; max-width: 700px; }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before { content:''; display: block; width: 30px; height: 1px; background: var(--gold); }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 1.4rem;
+  }
+  h1 em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+    font-size: 0.72em;
+    letter-spacing: 0;
+  }
+
+  .hero p {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.2rem;
+  }
+
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px;
+    border-radius: var(--radius);
+    font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; border: none; text-decoration: none;
+    transition: all .25s;
+  }
+  .btn-gold {
+    background: var(--gold); color: var(--black);
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ── STRIP STATS ── */
+  .stats-strip {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  @media(max-width:600px){ .stats-strip { grid-template-columns: repeat(2,1fr); } }
+  .stat {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(201,168,76,0.1);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; color: var(--gold); letter-spacing: 0.04em;
+  }
+  .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION SHELLS ── */
+  .section { padding: clamp(3rem,8vw,6rem) clamp(1.5rem,6vw,5rem); }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem,5vw,3.8rem);
+    letter-spacing: 0.03em; line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+  .lead { color: var(--muted); max-width: 600px; font-size: 1rem; line-height: 1.8; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap: 1px;
+    margin-top: 3rem;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .service-card {
+    background: var(--card);
+    padding: 2rem 1.8rem;
+    transition: background .25s;
+    cursor: default;
+  }
+  .service-card:hover { background: #1e222c; }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .service-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--white); }
+  .service-desc { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    margin-top: 3rem;
+  }
+  @media(max-width:760px){ .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .about-visual {
+    aspect-ratio: 1/1;
+    background: var(--card);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+  .about-visual::before {
+    content:'';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(201,168,76,0.1), transparent 60%);
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; }
+  .check-list { list-style: none; margin-top: 1.4rem; }
+  .check-list li {
+    padding: 6px 0;
+    font-size: 0.88rem; color: var(--white);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .check-list li::before { content:'✓'; color: var(--gold); font-weight: 700; }
+
+  /* ── HOURS ── */
+  .hours-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem;
+  }
+  @media(max-width:700px){ .hours-wrapper { grid-template-columns: 1fr; } }
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .hours-table tr:last-child { border-bottom: none; }
+  .hours-table td { padding: 12px 0; font-size: 0.9rem; }
+  .hours-table td:last-child { text-align: right; color: var(--gold); }
+  .hours-table .today td { background: rgba(201,168,76,0.06); padding-left: 8px; padding-right: 8px; border-radius: var(--radius); }
+  .hours-callout {
+    background: var(--card);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+  .hours-callout h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.04em; margin-bottom: 1rem; color: var(--gold); }
+  .hours-callout p { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.8rem; }
+  .hours-callout .contact-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; margin: 6px 0; }
+  .hours-callout .contact-item a { color: var(--white); text-decoration: none; }
+  .hours-callout .contact-item a:hover { color: var(--gold); }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-top: 3rem;
+  }
+  @media(max-width:560px){ .gallery-grid { grid-template-columns: repeat(2,1fr); } }
+  .gallery-item {
+    aspect-ratio: 1/1;
+    background: var(--card);
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,10,10,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .25s;
+  }
+  .gallery-overlay span { font-size: 2rem; }
+  .gallery-emoji {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    font-size: clamp(2rem,5vw,3.5rem);
+    background: linear-gradient(135deg, var(--card), #1e222c);
+  }
+  .gallery-caption {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); font-weight: 500;
+  }
+
+  /* ── CONTACT / BOOKING ── */
+  .contact-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem;
+  }
+  @media(max-width:800px){ .contact-wrapper { grid-template-columns: 1fr; } }
+
+  .form-group { margin-bottom: 1.2rem; }
+  label { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  input, select, textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    transition: border .2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  textarea { resize: vertical; min-height: 120px; }
+  select option { background: var(--deep); }
+
+  .confirmation {
+    display: none;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .confirmation.show { display: block; }
+  .confirmation h3 { color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.04em; margin-bottom: 0.4rem; }
+  .confirmation p { color: var(--muted); font-size: 0.88rem; }
+
+  .info-panel { }
+  .info-block { margin-bottom: 2rem; }
+  .info-block h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 0.6rem; }
+  .info-block p, .info-block a { font-size: 0.88rem; color: var(--muted); display: block; text-decoration: none; line-height: 1.9; }
+  .info-block a:hover { color: var(--gold); }
+
+  /* ── MAP ── */
+  .map-wrap {
+    margin-top: 2rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.15);
+    height: 340px;
+  }
+  .map-wrap iframe { width: 100%; height: 100%; border: none; filter: grayscale(30%) invert(5%); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 2.5rem clamp(1.5rem,6vw,5rem);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; color: var(--white); }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 0.75rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 1.4rem; }
+  .footer-links a { font-size: 0.75rem; color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── PAGE HERO MINI ── */
+  .page-header {
+    background: linear-gradient(160deg, #111318, #0a0a0a);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: clamp(2.5rem,6vw,4rem) clamp(1.5rem,6vw,5rem);
+    position: relative; overflow: hidden;
+  }
+  .page-header::after {
+    content: attr(data-title);
+    position: absolute; right: 3rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem,12vw,10rem);
+    color: rgba(201,168,76,0.04);
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .page-header h1 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 0.3rem; }
+  .page-header p { color: var(--muted); font-size: 0.92rem; }
+
+  /* animations */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+  .fade-up { animation: fadeUp .6s ease both; }
+  .fd-1 { animation-delay: .1s; } .fd-2 { animation-delay: .2s; } .fd-3 { animation-delay: .3s; } .fd-4 { animation-delay: .4s; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">🚗</div>
+    <div class="logo-text">Exclusive<br><span>Car Wash</span></div>
+  </a>
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="mainNav">
+    <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a href="#" onclick="showPage('about')" id="nav-about">About</a>
+    <a href="#" onclick="showPage('services')" id="nav-services">Services</a>
+    <a href="#" onclick="showPage('gallery')" id="nav-gallery">Gallery</a>
+    <a href="#" onclick="showPage('hours')" id="nav-hours">Hours</a>
+    <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+    <a href="#" onclick="showPage('booking')" class="btn btn-gold" style="padding:8px 18px;font-size:.78rem;margin-left:.5rem" id="nav-booking">Book Now</a>
+  </nav>
+</header>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow fade-up">Glasgow's Premium Valet Centre</p>
+      <h1 class="fade-up fd-1">Your Car<br>Deserves<br><em>Perfection</em></h1>
+      <p class="fade-up fd-2">Professional cleaning and detailing services for cars, vans, and SUVs — right in the heart of Glasgow. Modern equipment, premium products, exceptional results.</p>
+      <div class="btn-group fade-up fd-3">
+        <button class="btn btn-gold" onclick="showPage('booking')">Book an Appointment</button>
+        <button class="btn btn-outline" onclick="showPage('services')">Our Services</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Days a Week</div></div>
+    <div class="stat"><div class="stat-num">7+</div><div class="stat-label">Services</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+    <div class="stat"><div class="stat-num">Glasgow</div><div class="stat-label">City Centre</div></div>
+  </div>
+
+  <!-- Services preview -->
+  <section class="section">
+    <p class="section-label">What We Do</p>
+    <h2>Professional Services</h2>
+    <p class="lead">From a quick exterior wash to full interior detailing — we have the right package for every vehicle and every budget.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🚿</div><div class="service-name">Exterior Wash</div><div class="service-desc">Full foam wash and rinse leaving your bodywork gleaming.</div></div>
+      <div class="service-card"><div class="service-icon">🧹</div><div class="service-name">Interior Vacuum</div><div class="service-desc">Deep vacuum and wipe-down of all interior surfaces.</div></div>
+      <div class="service-card"><div class="service-icon">✨</div><div class="service-name">Wax & Polish</div><div class="service-desc">Long-lasting protective wax for a showroom shine.</div></div>
+      <div class="service-card"><div class="service-icon">🏆</div><div class="service-name">Full Detailing</div><div class="service-desc">Complete interior and exterior rejuvenation package.</div></div>
+      <div class="service-card"><div class="service-icon">⚫</div><div class="service-name">Tyre Shine</div><div class="service-desc">Clean and dress tyres for a factory-fresh finish.</div></div>
+      <div class="service-card"><div class="service-icon">🪟</div><div class="service-name">Window Cleaning</div><div class="service-desc">Crystal-clear streak-free glass inside and out.</div></div>
+      <div class="service-card"><div class="service-icon">💎</div><div class="service-name">Premium Valet</div><div class="service-desc">Our most comprehensive all-in-one valet package.</div></div>
+    </div>
+    <div style="margin-top:2rem;text-align:center">
+      <button class="btn btn-outline" onclick="showPage('booking')">Book a Service Today</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div class="page" id="page-about">
+  <div class="page-header" data-title="ABOUT">
+    <p class="section-label">Our Story</p>
+    <h1>About Us</h1>
+    <p>Glasgow's trusted vehicle care specialists</p>
+  </div>
+  <section class="section">
+    <div class="about-grid">
+      <div class="about-visual">🚗</div>
+      <div class="about-text">
+        <p class="section-label">Who We Are</p>
+        <h2>Excellence in Every Detail</h2>
+        <p>Welcome to <strong>Exclusive Car Wash Follow</strong> — where your vehicle gets the professional care it deserves! Located in the heart of Glasgow, our car wash centre provides high-quality cleaning and detailing services for cars, vans, and SUVs.</p>
+        <p>We are committed to delivering excellent customer service and ensuring every vehicle leaves looking spotless. Our experienced team uses modern equipment and premium cleaning products to give your vehicle the perfect finish.</p>
+        <p>Whether you need a quick exterior wash or a complete interior and exterior detailing package, we have a service to suit your needs.</p>
+        <ul class="check-list">
+          <li>Modern professional equipment</li>
+          <li>Premium cleaning products</li>
+          <li>Experienced, friendly team</li>
+          <li>Reliable, affordable pricing</li>
+          <li>Cars, vans and SUVs welcome</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ SERVICES PAGE ═══ -->
+<div class="page" id="page-services">
+  <div class="page-header" data-title="SERVICES">
+    <p class="section-label">What We Offer</p>
+    <h1>Our Services</h1>
+    <p>A full range of professional vehicle cleaning packages</p>
+  </div>
+  <section class="section">
+    <p class="lead" style="margin-bottom:2rem">We offer a range of professional car cleaning services to suit every vehicle and budget. Our goal is to provide fast and high-quality service while helping customers maintain their vehicles in excellent condition.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🚿</div><div class="service-name">Exterior Wash</div><div class="service-desc">A thorough foam wash, rinse and hand-dry of the full exterior, leaving your paintwork gleaming and protected.</div></div>
+      <div class="service-card"><div class="service-icon">🧹</div><div class="service-name">Interior Vacuum & Cleaning</div><div class="service-desc">Deep vacuum of all carpets and upholstery, plus wipe-down of dashboards, door cards and trim.</div></div>
+      <div class="service-card"><div class="service-icon">✨</div><div class="service-name">Wax & Polish</div><div class="service-desc">Premium machine polish followed by a protective wax coat for a long-lasting showroom shine.</div></div>
+      <div class="service-card"><div class="service-icon">🏆</div><div class="service-name">Full Vehicle Detailing</div><div class="service-desc">Our flagship package — a complete exterior and interior deep-clean, polish, wax and condition.</div></div>
+      <div class="service-card"><div class="service-icon">⚫</div><div class="service-name">Tyre Cleaning & Shine</div><div class="service-desc">Thorough tyre scrub and dressing leaving rubber looking factory fresh with a lasting satin finish.</div></div>
+      <div class="service-card"><div class="service-icon">🪟</div><div class="service-name">Window Cleaning</div><div class="service-desc">Crystal-clear streak-free cleaning of all glass surfaces inside and out, including mirrors.</div></div>
+      <div class="service-card"><div class="service-icon">💎</div><div class="service-name">Premium Valeting Packages</div><div class="service-desc">Bespoke packages combining multiple services — ask our team to tailor a package just for your vehicle.</div></div>
+    </div>
+    <div style="margin-top:3rem;text-align:center">
+      <p style="color:var(--muted);margin-bottom:1.4rem">Ready to give your vehicle the treatment it deserves?</p>
+      <button class="btn btn-gold" onclick="showPage('booking')">Book Your Service</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ GALLERY PAGE ═══ -->
+<div class="page" id="page-gallery">
+  <div class="page-header" data-title="GALLERY">
+    <p class="section-label">Our Work</p>
+    <h1>Gallery</h1>
+    <p>A showcase of our cleaning results and facilities</p>
+  </div>
+  <section class="section">
+    <p class="lead" style="margin-bottom:2.5rem">Browse through our collection of vehicle cleaning results, detailing services, customer vehicles, and our professional facilities in Glasgow.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><div class="gallery-emoji">🚗<span class="gallery-caption">Exterior Wash</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+      <div class="gallery-item"><div class="gallery-emoji">✨<span class="gallery-caption">Full Polish</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+      <div class="gallery-item"><div class="gallery-emoji">🧹<span class="gallery-caption">Interior Detail</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+      <div class="gallery-item"><div class="gallery-emoji">🚙<span class="gallery-caption">SUV Valet</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+      <div class="gallery-item"><div class="gallery-emoji">🪟<span class="gallery-caption">Window Shine</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+      <div class="gallery-item"><div class="gallery-emoji">⚫<span class="gallery-caption">Tyre Dressing</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+      <div class="gallery-item"><div class="gallery-emoji">🏆<span class="gallery-caption">Premium Valet</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+      <div class="gallery-item"><div class="gallery-emoji">🚐<span class="gallery-caption">Van Detailing</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+      <div class="gallery-item"><div class="gallery-emoji">💎<span class="gallery-caption">Showroom Finish</span></div><div class="gallery-overlay"><span>🔍</span></div></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:1.8rem">Images represent our range of professional services and equipment available at our Glasgow centre.</p>
+  </section>
+</div>
+
+<!-- ═══ HOURS PAGE ═══ -->
+<div class="page" id="page-hours">
+  <div class="page-header" data-title="HOURS">
+    <p class="section-label">When We're Open</p>
+    <h1>Opening Hours</h1>
+    <p>We're open 7 days a week for your convenience</p>
+  </div>
+  <section class="section">
+    <div class="hours-wrapper">
+      <div>
+        <table class="hours-table" id="hoursTable">
+          <tbody>
+            <tr data-day="1"><td>Monday</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>08:00 – 18:00</td></tr>
+            <tr data-day="5"><td>Friday</td><td>08:00 – 20:00</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>09:00 – 20:00</td></tr>
+            <tr data-day="0"><td>Sunday</td><td>10:00 – 16:00</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1.2rem;color:var(--muted);font-size:.8rem">Today's opening hours are highlighted above.</p>
+      </div>
+      <div class="hours-callout">
+        <h3>Find Us in Glasgow</h3>
+        <p>We're conveniently located in the heart of Glasgow. Walk-ins are welcome — or book online for guaranteed availability.</p>
+        <div class="contact-item">📍 <span>123 City Road, Glasgow, G43 1AA</span></div>
+        <div class="contact-item">📞 <a href="tel:01415556677">0141 555 6677</a></div>
+        <div class="contact-item">✉️ <a href="mailto:info@exclusivecarwashfollow.com">info@exclusivecarwashfollow.com</a></div>
+        <div style="margin-top:1.4rem">
+          <button class="btn btn-gold" onclick="showPage('booking')" style="width:100%;justify-content:center">Book Online</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ CONTACT PAGE ═══ -->
+<div class="page" id="page-contact">
+  <div class="page-header" data-title="CONTACT">
+    <p class="section-label">Get in Touch</p>
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you</p>
+  </div>
+  <section class="section">
+    <div class="contact-wrapper">
+      <div>
+        <div class="info-block">
+          <h4>Address</h4>
+          <p>Exclusive Car Wash Follow<br>123 City Road<br>Glasgow<br>G43 1AA</p>
+        </div>
+        <div class="info-block">
+          <h4>Phone</h4>
+          <a href="tel:01415556677">0141 555 6677</a>
+        </div>
+        <div class="info-block">
+          <h4>Email</h4>
+          <a href="mailto:info@exclusivecarwashfollow.com">info@exclusivecarwashfollow.com</a>
+        </div>
+        <div class="info-block">
+          <h4>Opening Hours</h4>
+          <p>Mon – Thu: 08:00–18:00<br>Fri – Sat: 08:00–20:00<br>Sunday: 10:00–16:00</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;margin-bottom:1.4rem;color:var(--gold)">Send a Message</h3>
+        <div id="contactForm">
+          <div class="form-group">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" placeholder="How can we help you?"></textarea>
+          </div>
+          <button class="btn btn-gold" onclick="submitContact()" style="width:100%;justify-content:center">Send Message</button>
+        </div>
+        <div class="confirmation" id="contactConf">
+          <h3>✓ Message Sent!</h3>
+          <p>Thank you for getting in touch. We'll respond as soon as possible — usually within one working day.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div style="margin-top:3rem">
+      <p class="section-label">Find Us</p>
+      <h2 style="margin-bottom:1rem">Our Location</h2>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2240.0000000000002!2d-4.258!3d55.830!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4888441d8b67cfad%3A0xb1e5d7d1f5e0bded!2sGlasgow%2C%20UK!5e0!3m2!1sen!2suk!4v1680000000000!5m2!1sen!2suk"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Exclusive Car Wash Follow – 123 City Road, Glasgow G43 1AA">
+        </iframe>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ BOOKING PAGE ═══ -->
+<div class="page" id="page-booking">
+  <div class="page-header" data-title="BOOKING">
+    <p class="section-label">Reserve Your Slot</p>
+    <h1>Book a Service</h1>
+    <p>Online booking — quick, easy, confirmed instantly</p>
+  </div>
+  <section class="section" style="max-width:700px">
+    <div id="bookingForm">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem">
+        <div class="form-group">
+          <label for="b-fname">First Name</label>
+          <input type="text" id="b-fname" placeholder="First name" />
+        </div>
+        <div class="form-group">
+          <label for="b-lname">Last Name</label>
+          <input type="text" id="b-lname" placeholder="Last name" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="b-email">Email Address</label>
+        <input type="email" id="b-email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label for="b-phone">Phone Number</label>
+        <input type="tel" id="b-phone" placeholder="07xxx xxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="b-service">Service Required</label>
+        <select id="b-service">
+          <option value="">— Select a service —</option>
+          <option>Exterior Wash</option>
+          <option>Interior Vacuum & Cleaning</option>
+          <option>Wax & Polish</option>
+          <option>Full Vehicle Detailing</option>
+          <option>Tyre Cleaning & Shine</option>
+          <option>Window Cleaning</option>
+          <option>Premium Valeting Package</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem">
+        <div class="form-group">
+          <label for="b-date">Preferred Date</label>
+          <input type="date" id="b-date" />
+        </div>
+        <div class="form-group">
+          <label for="b-time">Preferred Time</label>
+          <select id="b-time">
+            <option value="">— Select —</option>
+            <option>08:00</option><option>09:00</option><option>10:00</option>
+            <option>11:00</option><option>12:00</option><option>13:00</option>
+            <option>14:00</option><option>15:00</option><option>16:00</option>
+            <option>17:00</option><option>18:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="b-vehicle">Vehicle Make & Model</label>
+        <input type="text" id="b-vehicle" placeholder="e.g. Ford Focus, BMW 3 Series" />
+      </div>
+      <div class="form-group">
+        <label for="b-notes">Additional Notes</label>
+        <textarea id="b-notes" placeholder="Any special requirements or notes…"></textarea>
+      </div>
+      <button class="btn btn-gold" onclick="submitBooking()" style="width:100%;justify-content:center;padding:16px">Confirm Booking Request</button>
+    </div>
+
+    <div class="confirmation" id="bookingConf">
+      <h3>🎉 Booking Request Received!</h3>
+      <p>Thank you for booking with Exclusive Car Wash Follow. Your appointment request has been successfully submitted. We will be in touch shortly to confirm your slot.</p>
+      <p style="margin-top:.6rem">Questions? Call us on <strong style="color:var(--gold)">0141 555 6677</strong></p>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Exclusive <span>Car Wash</span> Follow</div>
+    <p style="margin-top:4px">123 City Road, Glasgow, G43 1AA</p>
+  </div>
+  <div class="footer-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('services')">Services</a>
+    <a href="#" onclick="showPage('gallery')">Gallery</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </div>
+  <p>© 2024 Exclusive Car Wash Follow. All rights reserved.</p>
+</footer>
+
+<script>
+  // Page navigation
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav a[id^="nav-"]').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const navLink = document.getElementById('nav-' + id);
+    if (navLink) navLink.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // close mobile nav
+    document.getElementById('mainNav').classList.remove('open');
+    // highlight today on hours page
+    if (id === 'hours') highlightToday();
+  }
+
+  function toggleNav() {
+    document.getElementById('mainNav').classList.toggle('open');
+  }
+
+  // Highlight today's hours
+  function highlightToday() {
+    const today = new Date().getDay();
+    document.querySelectorAll('#hoursTable tr').forEach(row => {
+      row.classList.remove('today');
+      if (parseInt(row.dataset.day) === today) row.classList.add('today');
+    });
+  }
+
+  // Form submissions
+  function submitBooking() {
+    const fname = document.getElementById('b-fname').value.trim();
+    const service = document.getElementById('b-service').value;
+    if (!fname || !service) {
+      alert('Please fill in at least your name and select a service.');
+      return;
+    }
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('bookingConf').classList.add('show');
+  }
+
+  function submitContact() {
+    const name = document.getElementById('c-name').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    if (!name || !email) {
+      alert('Please enter your name and email address.');
+      return;
+    }
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('contactConf').classList.add('show');
+  }
+
+  // Set min date for booking to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('b-date').setAttribute('min', today);
+
+  // Highlight today on load if hours page is somehow active
+  highlightToday();
+</script>
+</body>
+</html>
